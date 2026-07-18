@@ -1,0 +1,33 @@
+
+    .video-title{
+        font-family: Arial;
+        font-size: 20px;
+        font-weight: bold;
+        width: 350px;
+    }
+    .video-stats{
+        font-family: Arial;
+        color:grey
+    }
+    .video-author{
+        font-family: arial;
+        color:grey
+    }
+    .video-description{
+        font-family: Arial;
+        color:grey;
+    }
+    .h1 shop-now{
+        background-color: red;
+        color: #ffffff;
+        text-align: center;
+        font-size: 20px;
+        padding-top: 18px;
+        padding-bottom: 18px;
+        margin-top: 22px;
+    }
+.shop-link:hover{
+        text-decoration: underline;
+        cursor: pointer;
+        color: black;
+}

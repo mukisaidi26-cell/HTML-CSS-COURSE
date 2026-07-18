@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YouTube Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:Roboto, sans-serif;
+    background:#f9f9f9;
+}
+header{
+
+    width:100%;
+    height:56px;
+
+    background:white;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 20px;
+
+    position:fixed;
+    top:0;
+
+    border-bottom:1px solid #ddd;
+}
+.left{
+
+    display:flex;
+    align-items:center;
+
+}
+
+.left i{
+
+    font-size:22px;
+    margin-right:20px;
+    cursor:pointer;
+
+}
+
+.logo{
+
+    height:22px;
+}
+.middle{
+
+    display:flex;
+    align-items:center;
+
+    width:45%;
+
+}
+
+.middle input{
+
+    width:100%;
+    height:38px;
+
+    border:1px solid #ccc;
+
+    padding-left:15px;
+
+    font-size:16px;
+
+}
+
+.search-btn{
+
+    width:60px;
+    height:38px;
+
+    border:1px solid #ccc;
+
+    background:#f8f8f8;
+
+    cursor:pointer;
+
+}
+
+.voice{
+
+    width:40px;
+    height:40px;
+
+    background:#eee;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    margin-left:10px;
+
+    cursor:pointer;
+
+}
+.right{
+
+    display:flex;
+    align-items:center;
+
+}
+
+.right i{
+
+    margin-right:20px;
+    font-size:20px;
+    cursor:pointer;
+
+}
+
+.profile{
+
+    width:35px;
+    height:35px;
+
+    border-radius:50%;
+}
+.bell{
+
+    position:relative;
+}
+
+.badge{
+
+    position:absolute;
+
+    top:-8px;
+    right:10px;
+
+    background:red;
+
+    color:white;
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    font-size:11px;
+
+}
+.sidebar{
+
+    width:72px;
+
+    height:100vh;
+
+    background:white;
+
+    position:fixed;
+
+    top:56px;
+    left:0;
+
+}
+
+.item{
+
+    text-align:center;
+
+    padding:20px 0;
+
+    cursor:pointer;
+
+}
+
+.item:hover{
+
+    background:#eee;
+
+}
+
+.item i{
+
+    font-size:20px;
+
+}
+
+.item p{
+
+    font-size:11px;
+
+    margin-top:8px;
+
+}
+main{
+
+    margin-top:70px;
+    margin-left:90px;
+
+    padding:20px;
+
+}
+.videos{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+}
+.video{
+
+    cursor:pointer;
+
+}
+.thumbnail{
+
+    position:relative;
+
+}
+
+.thumbnail img{
+
+    width:100%;
+
+    border-radius:10px;
+
+}
+
+.time{
+
+    position:absolute;
+
+    bottom:10px;
+    right:10px;
+
+    background:black;
+
+    color:white;
+
+    padding:3px 6px;
+
+    font-size:12px;
+
+    border-radius:4px;
+
+}
+.info{
+
+    display:flex;
+
+    margin-top:10px;
+
+}
+
+.channel{
+
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+
+    margin-right:10px;
+
+}
+
+.text h3{
+
+    font-size:16px;
+
+    margin-bottom:5px;
+
+}
+
+.text p{
+
+    color:#606060;
+
+    font-size:14px;
+
+}
+@media(max-width:1200px){
+
+.videos{
+
+grid-template-columns:repeat(3,1fr);
+
+}
+
+}
+
+@media(max-width:900px){
+
+.videos{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:600px){
+
+.videos{
+
+grid-template-columns:1fr;
+
+}
+
+.middle{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+    <header>
+    <div class="left">
+
+        <i class="fas fa-bars"></i>
+
+        <img
+        class="logo"
+        src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg"
+        alt="YouTube Logo">
+
+    </div>
+    <div class="middle">
+
+        <input
+        type="text"
+        placeholder="Search">
+
+        <button class="search-btn">
+            <i class="fas fa-search"></i>
+        </button>
+
+        <div class="voice">
+            <i class="fas fa-microphone"></i>
+        </div>
+
+    </div>
+    <div class="right">
+
+        <i class="fas fa-video"></i>
+
+        <i class="fas fa-th"></i>
+
+        <div class="bell">
+
+            <i class="fas fa-bell"></i>
+
+            <div class="badge">3</div>
+
+        </div>
+
+        <img
+        class="profile"
+        src="https://i.pravatar.cc/150?img=8"
+        alt="Profile">
+
+    </div>
+    </header>
+<div class="sidebar">
+
+    <div class="item">
+        <i class="fas fa-home"></i>
+        <p>Home</p>
+    </div>
+
+    <div class="item">
+        <i class="fas fa-compass"></i>
+        <p>Explore</p>
+    </div>
+
+    <div class="item">
+        <i class="fas fa-play"></i>
+        <p>Subscriptions</p>
+    </div>
+
+    <div class="item">
+        <i class="fab fa-youtube"></i>
+        <p>Originals</p>
+    </div>
+
+    <div class="item">
+        <i class="fas fa-music"></i>
+        <p>Music</p>
+    </div>
+
+    <div class="item">
+        <i class="fas fa-folder"></i>
+        <p>Library</p>
+    </div>
+
+</div>
+<main>
+
+<div class="videos">
+<div class="video">
+
+    <div class="thumbnail">
+
+        <img
+        src="https://picsum.photos/500/280?random=1"
+        alt="Thumbnail">
+
+        <div class="time">14:20</div>
+
+    </div>
+
+    <div class="info">
+
+        <img
+        class="channel"
+        src="https://i.pravatar.cc/100?img=12"
+        alt="Channel">
+
+        <div class="text">
+
+            <h3>
+                Talking Tech and AI with Google CEO Sundar Pichai!
+            </h3>
+
+            <p>Marques Brownlee</p>
+
+            <p>3.4M views • 6 months ago</p>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="video">
+
+    <div class="thumbnail">
+
+        <img
+        src="https://picsum.photos/500/280?random=2"
+        alt="Thumbnail">
+
+        <div class="time">9:48</div>
+
+    </div>
+
+    <div class="info">
+
+        <img
+        class="channel"
+        src="https://i.pravatar.cc/100?img=20"
+        alt="Channel">
+
+        <div class="text">
+
+            <h3>
+                Learn HTML and CSS for Beginners
+            </h3>
+
+            <p>freeCodeCamp</p>
+
+            <p>2.1M views • 1 year ago</p>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="video">
+
+    <div class="thumbnail">
+
+        <img
+        src="https://picsum.photos/500/280?random=3"
+        alt="Thumbnail">
+
+        <div class="time">18:45</div>
+
+    </div>
+
+    <div class="info">
+
+        <img
+        class="channel"
+        src="https://i.pravatar.cc/100?img=30"
+        alt="Channel">
+
+        <div class="text">
+
+            <h3>
+                Build Your First Responsive Website
+            </h3>
+
+            <p>Code Academy</p>
+
+            <p>850K views • 2 weeks ago</p>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="video">
+
+    <div class="thumbnail">
+
+        <img
+        src="https://picsum.photos/500/280?random=4"
+        alt="Thumbnail">
+
+        <div class="time">7:25</div>
+
+    </div>
+
+    <div class="info">
+
+        <img
+        class="channel"
+        src="https://i.pravatar.cc/100?img=18"
+        alt="Channel">
+
+        <div class="text">
+
+            <h3>
+                Top 10 CSS Tricks Every Beginner Should Know
+            </h3>
+
+            <p>Programming Hub</p>
+
+            <p>1.8M views • 8 months ago</p>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="video">
+
+    <div class="thumbnail">
+
+        <img
+        src="https://picsum.photos/500/280?random=5"
+        alt="Thumbnail">
+
+        <div class="time">12:10</div>
+
+    </div>
+
+    <div class="info">
+
+        <img
+        class="channel"
+        src="https://i.pravatar.cc/100?img=42"
+        alt="Channel">
+
+        <div class="text">
+
+            <h3>
+                Complete Flexbox Tutorial for Beginners
+            </h3>
+
+            <p>Web Dev Simplified</p>
+
+            <p>980K views • 4 months ago</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="video">
+
+    <div class="thumbnail">
+
+        <img
+        src="https://picsum.photos/500/280?random=6"
+        alt="Thumbnail">
+
+        <div class="time">22:33</div>
+
+    </div>
+
+    <div class="info">
+
+        <img
+        class="channel"
+        src="https://i.pravatar.cc/100?img=51"
+        alt="Channel">
+
+        <div class="text">
+
+            <h3>
+                Learn CSS Grid Layout in 20 Minutes
+            </h3>
+
+            <p>Kevin Powell</p>
+
+            <p>1.2M views • 5 months ago</p>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="video">
+
+    <div class="thumbnail">
+
+        <img
+        src="https://picsum.photos/500/280?random=7"
+        alt="Thumbnail">
+
+        <div class="time">15:55</div>
+
+    </div>
+
+    <div class="info">
+
+        <img
+        class="channel"
+        src="https://i.pravatar.cc/100?img=15"
+        alt="Channel">
+
+        <div class="text">
+
+            <h3>
+                JavaScript Crash Course for Beginners
+            </h3>
+
+            <p>Traversy Media</p>
+
+            <p>2.5M views • 1 year ago</p>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="video">
+
+    <div class="thumbnail">
+
+        <img
+        src="https://picsum.photos/500/280?random=8"
+        alt="Thumbnail">
+
+        <div class="time">10:18</div>
+
+    </div>
+
+    <div class="info">
+
+        <img
+        class="channel"
+        src="https://i.pravatar.cc/100?img=25"
+        alt="Channel">
+
+        <div class="text">
+
+            <h3>
+                Create a YouTube Homepage Using HTML & CSS
+            </h3>
+
+            <p>Easy Coding</p>
+
+            <p>785K views • 3 months ago</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</main>
+
+</body>
+
+</html>

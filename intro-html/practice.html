@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            row-gap: 20px;
+            column-gap: 20px;
+            padding: 10px;
+        }
+        .video-preview {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .profile-image {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .video-info {
+            display: flex;
+            gap: 10px;
+            padding: 8px 4px 0;
+            align-items: flex-start;
+        }
+        .info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-size: 14px;
+            min-width: 0;
+            width: auto;
+        }
+
+        .search-bar {
+            font-size: large;
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            width: 500px;
+            margin: 10px;
+            display: block;
+        }
+        </style>
+    </head>
+    <body>
+        <input class="search-bar" type="text" placeholder="search">
+        <div class="grid">
+
+            <div>
+                <img class="video-preview" src="thumbnailz/thumbnail-1.webp">
+                <div class="video-info">
+                    <img class="profile-image" src="thumbnailz/channel-1.jpeg">
+                    <div class="info">
+                        <strong>Talking Tech and AI with Google CEO Sundar Pichai</strong>
+                        <p>Marques Brownlee</p>
+                        <p>3.4M views &#183; 6 months ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <img class="video-preview" src="thumbnailz/thumbnail-2.webp">
+                <div class="video-info">
+                    <img class="profile-image" src="thumbnailz/channel-2.jpeg">
+                    <div class="info">
+                        <strong>Try Not To Laugh Challenge #9</strong>
+                        <p>Markiplier</p>
+                        <p>19M views &#183; 4 years ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <img class="video-preview" src="thumbnailz/thumbnail-3.webp">
+                <div class="video-info">
+                    <img class="profile-image" src="thumbnailz/channel-3.jpeg">
+                    <div class="info">
+                        <strong>Crazy Tik Toks Taken Moments Before DISASTER</strong>
+                        <p>SSSniperWolf</p>
+                        <p>2.1M views &#183; 1 year ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <img class="video-preview" src="thumbnailz/thumbnail-4.webp">
+                <div class="video-info">
+                    <img class="profile-image" src="thumbnailz/channel-4.jpeg">
+                    <div class="info">
+                        <strong>The Simplest Math Problem No One Can Solve - Collatz Conjecture</strong>
+                        <p>Veritasium</p>
+                        <p>1.2M views &#183; 2 years ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <img class="video-preview" src="thumbnailz/thumbnail-5.webp">
+                <div class="video-info">
+                    <img class="profile-image" src="thumbnailz/channel-5.jpeg">
+                    <div class="info">
+                        <strong>Kadane's Algorithm to Maximum Sum Subarray Problem</strong>
+                        <p>CS Dojo</p>
+                        <p>1.8M views &#183; 3 years ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <img class="video-preview" src="thumbnailz/thumbnail-6.webp">
+                <div class="video-info">
+                    <img class="profile-image" src="thumbnailz/channel-6.jpeg">
+                    <div class="info">
+                        <strong>How to Build a Computer from Scratch</strong>
+                        <p>Techquickie</p>
+                        <p>4.5M views &#183; 5 years ago</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </body>
+</html>
